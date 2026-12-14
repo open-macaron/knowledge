@@ -17,7 +17,7 @@ Does an added button or link that shows only an icon lack an accessible name?
 Screen readers announce it as just "button". A tooltip (`{@attach tooltip(…)}`, `<Tooltip>`) only describes the element: it is not a name.
 
 ## Not a violation
-- Visible text next to the icon, also from a variable: `<Button icon={faPlus}>Create</Button>`, `<button><Icon icon={faPlay} /> {label}</button>`.
+- Text next to the icon, visible or `sr-only`, also from a variable: `<Button icon={faPlus}>Create</Button>`, `<button><Icon icon={faPlay} /> {label}</button>`, `<button><Icon icon={faPlay} /><span class="sr-only">Start</span></button>`.
 - `aria-label`, `aria-labelledby` or `title` on the element, whatever its value (a variable is fine; the wording isn't judged here).
 - Components that always name themselves or require a name: `CloseButton` ("Close"), `ListItemButtonIcon` (`title`), `DropdownMenu.Item` (`title`), `LoadingIconButton` (`action`), `RefreshButton` (`label`).
 - An element that spreads props (`{...restProps}`): the caller passes the name.

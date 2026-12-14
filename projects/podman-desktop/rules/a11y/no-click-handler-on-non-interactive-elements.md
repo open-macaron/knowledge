@@ -15,9 +15,10 @@ An added `onclick={…}` or `on:click={…}` on one of these elements: keyboard 
 
 ## Not a violation
 - Handlers on `<button>`, `<a>`, `<input>`, `<select>`, `<textarea>`, `<label>`, `<summary>`, `<svelte:window>`, `<svelte:document>`, `<svelte:body>`, and on components (capitalised tags: `<Button on:click>`, `<Link onclick>`, `<Checkbox onclick>`).
-- An element made into a control: an interactive `role` (`button`, `link`, `checkbox`, `menuitem`, `tab`…) together with `tabindex="0"` and a key handler (`onkeydown`, `onkeyup`).
+- An element made into a control: a `role`, a `tabindex` of 0 (`"0"`, `{0}`, or computed such as `{cond ? 0 : -1}`) and a key handler (`onkeydown`, `onkeyup`) on the same element.
 - An element hidden from assistive technologies (`aria-hidden="true"`, `role="presentation"`, `role="none"`), or a handler that only stops the event (`onclick={e => e.stopPropagation()}`).
 - A mouse shortcut that repeats a `<button>` or `<a>` inside the same element (a row click that does what the row's own link does).
+- A handler the element already had (the same `onclick` appears in a removed line), for example when the change only edits its class.
 - Lines that were not added or modified by the change.
 
 ## Examples

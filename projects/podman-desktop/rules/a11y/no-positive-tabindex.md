@@ -16,6 +16,7 @@ Does an added or modified line give an element or component a `tabindex` greater
 ## Not a violation
 - `tabindex="0"` (focusable in DOM order) and `tabindex="-1"` (focusable from code only).
 - A value computed at runtime: `tabindex={active ? 0 : -1}`.
+- A `tabindex` the element already had (the same value appears in a removed line), for example when the change only edits its class.
 - Lines that were not added or modified by the change.
 
 ## Examples
