@@ -17,7 +17,7 @@ An added control with none of: a `<label for="…">` matching its `id`, a `<labe
 - `type="hidden"`, `type="submit"`, `type="button"` and `type="reset"` inputs, and controls hidden with `class="hidden"` or `hidden`.
 - `Input`: `aria-label`, `title`, or `id` with a `<label for>`. `NumberInput`: `aria-label` (it has no `id`). `Checkbox`: text children or `title`. `Dropdown`: `ariaLabel` (camelCase), `id` with a `<label for>`, or `sr-only` text in its `left` snippet (rendered inside its button). `FileInput`: `aria-label`, or `id` with a `<label for>`. `SlideToggle`: text children or `aria-label`.
 - `SearchInput` and `PasswordInput`: they always set their own `aria-label`.
-- A control with an `id` when the shown lines don't include the rest of the form: its `<label for>` may be on an unchanged line.
+- A control the change doesn't add (its opening `<Input`/`<input` line is unchanged, for example when only `on:input=` becomes `oninput=`), or whose opening tag or surrounding form isn't all in the shown lines: its label, or a `<label>` wrapping it, may be on an unchanged line.
 - Lines that were not added or modified by the change.
 
 ## Examples
